@@ -4,6 +4,12 @@
 
 公開先: https://yuzin-a-studio.com/
 
+## 2026-12-16 ショート動画尺 MIX の削除（未公開）
+
+ページ上部の「Short Movie」と料金表の「ショート動画尺 MIX」を削除。
+基本メニューはPCで2列、スマートフォンで1列にし、追加オプションは従来の行表示を維持。
+公開記録との差分は `index.html` と `design-review.css` の2ファイルです。
+
 ## 2026-11-20 公開の検証記録
 
 - 公開先: https://yuzin-a-studio.com/

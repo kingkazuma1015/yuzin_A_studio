@@ -65,6 +65,23 @@ WORKS_HEADING_ANCHOR = '<h2 id="works-title">担当作品</h2></div>'
 OLD_WORKS_TOOLS = '<div class="works-tools" hidden><span class="works-count" aria-live="off"><span data-work-index>01</span> <span class="count-total">/ 09</span></span><button class="circle-control" type="button" data-works-prev aria-label="前の作品">←</button><button class="circle-control" type="button" data-works-next aria-label="次の作品">→</button></div>'
 
 
+# Restore the removed short-video offer only for the historical snapshot comparison.
+FULL_CHORUS_TAG = '          <span>Full Chorus</span>\n'
+SHORT_MOVIE_TAG = '          <span>Short Movie</span>\n'
+SPEED_ROW = '        <div class="price-row" role="row">\n          <div role="cell">スピード納品</div>'
+SHORT_MOVIE_ROW = '''        <div class="price-row" role="row">
+          <div role="cell">ショート動画尺 MIX</div>
+          <div role="cell">¥3,000</div>
+          <div role="cell">短尺動画向けのMIXに対応します。</div>
+        </div>
+'''
+
+
+def restore_short_movie(html):
+    return (html.replace(FULL_CHORUS_TAG, FULL_CHORUS_TAG + SHORT_MOVIE_TAG)
+            .replace(SPEED_ROW, SHORT_MOVIE_ROW + SPEED_ROW))
+
+
 def compact(text):
     return re.sub(r'\s+', '', text)
 
@@ -101,8 +118,10 @@ def check():
     assert 'works-hint' not in html and 'スワイプ・ドラッグで作品を見る' not in html, 'Swipe hint must be removed from HTML'
     assert 'about-points' not in html, 'About summary tags must be removed from HTML'
     assert html.count(NEW_ABOUT_COPY) == 1, 'Expected the user-provided biography'
+    assert all(term not in html for term in ('Short Movie', 'ショート動画尺', '短尺動画', '¥3,000')), \
+        'Removed short-video offer must stay out of the page'
     preserved = Content()
-    preserved.feed(html.replace(WORKS_HEADING_ANCHOR, WORKS_HEADING_ANCHOR + OLD_WORKS_TOOLS)
+    preserved.feed(restore_short_movie(html).replace(WORKS_HEADING_ANCHOR, WORKS_HEADING_ANCHOR + OLD_WORKS_TOOLS)
                   .replace(NEW_HEADER_LOGO, OLD_HEADER_LOGO)
                   .replace(NEW_MATERIALS, OLD_MATERIALS)
                   .replace(NEW_WORKS_END, OLD_WORKS_END)
@@ -144,6 +163,7 @@ def check():
     for source in PUBLISHED['source_files']:
         data = (ROOT / source['path']).read_bytes()
         if source['path'] == 'index.html':
+            data = restore_short_movie(data.decode()).encode()
             data = data.replace(WORKS_HEADING_ANCHOR.encode(), (WORKS_HEADING_ANCHOR + OLD_WORKS_TOOLS).encode())
             data = data.replace(NEW_HEADER_LOGO.encode(), OLD_HEADER_LOGO.encode())
             data = data.replace(NEW_MATERIALS.encode(), OLD_MATERIALS.encode())
