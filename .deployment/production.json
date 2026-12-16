@@ -3,19 +3,19 @@
   "public_url": "https://yuzin-a-studio.com/",
   "source_repository": "https://github.com/kingkazuma1015/yuzin_A_studio",
   "source_branch": "main",
-  "published_source_commit": "496cdc2a197290f921d73470c4633984c1f55030",
-  "published_at": "2026-11-20T17:18:00+09:00",
-  "verified_at": "2026-11-20T17:20:28.387455+09:00",
+  "published_source_commit": "2e12001fa01ddd0a392307da35f7c721e3ebe98d",
+  "published_at": "2026-12-16T12:22:00+09:00",
+  "verified_at": "2026-12-16T12:23:39.914508+09:00",
   "provider": "Netlify",
   "project": "lustrous-pithivier-80c25d",
-  "deploy_id": "6b0002432df0729b0c19e72a",
-  "deploy_url": "https://app.netlify.com/projects/lustrous-pithivier-80c25d/deploys/6b0002432df0729b0c19e72a",
-  "previous_deploy_id": "6af54f0158b3c76681f3d0b1",
+  "deploy_id": "6b2203f5457c9d6b53c8886f",
+  "deploy_url": "https://app.netlify.com/projects/lustrous-pithivier-80c25d/deploys/6b2203f5457c9d6b53c8886f",
+  "previous_deploy_id": "6b0002432df0729b0c19e72a",
   "files": [
     {
       "path": "index.html",
-      "bytes": 29739,
-      "sha256": "b0e21e71d1eaaea58d2b1c34b6c1abe1e4daa5edc568d39324574e9e41f0f409"
+      "bytes": 29467,
+      "sha256": "6e35285857bf4e13b17754d1fbf4c506a58f879a1b2e4213de086276e49c6ed8"
     },
     {
       "path": "style.css",
@@ -94,8 +94,8 @@
     },
     {
       "path": "design-review.css",
-      "bytes": 14407,
-      "sha256": "fd25c2ee39e9535858b388b24ea3f06f4a921d6f6a277813c9610ab88992aa15"
+      "bytes": 14405,
+      "sha256": "d10550b974dd2bc65cf35081d20b3d00dd198e75ba2a726541d66fd79b338b64"
     }
   ]
 }
